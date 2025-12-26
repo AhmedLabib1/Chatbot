@@ -1,0 +1,10 @@
+User:
+how are you '
+
+Bot:
+<div>
+<p>I'm just a language model, I don't have feelings or emotions like humans do. However, I'm functioning properly and ready to assist with any questions or tasks you may have!</p>
+<p>I've been trained on vast amounts of text data and can understand and respond to natural language input. I can provide information on a wide range of topics, from science and history to entertainment and culture.</p>
+<p>I don't have personal preferences or opinions, but I can provide helpful insights and suggestions based on the data I've been trained on.</p>
+<p>So, how are you?</p>
+</div>

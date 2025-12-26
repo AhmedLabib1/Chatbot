@@ -1,0 +1,7 @@
+User:
+what is AI
+
+Bot:
+<div>
+<p>Error connecting to Ollama: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x000001F0C19D9810>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))</p>
+</div>

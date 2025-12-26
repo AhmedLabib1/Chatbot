@@ -1,0 +1,24 @@
+User:
+what is AI?
+
+Bot:
+<div>
+<p>I see you're asking the question twice!</p>
+<p>AI stands for Artificial Intelligence, which refers to the development of computer systems that can perform tasks that typically require human intelligence, such as:</p>
+<p>* Learning: AI systems can learn from data and improve their performance over time.</p>
+<p>* Problem-solving: AI can solve complex problems, make decisions, and take actions based on those decisions.</p>
+<p>* Perception: AI can interpret and understand visual, auditory, or textual inputs (e.g., images, speech, text).</p>
+<p>* Reasoning: AI can draw conclusions, make inferences, and apply knowledge to new situations.</p>
+<p>AI is a broad field that encompasses various techniques, such as:</p>
+<p>* Machine Learning (ML): A subset of AI that enables machines to learn from data without being explicitly programmed.</p>
+<p>* Deep Learning (DL): A type of ML that uses neural networks with multiple layers to analyze complex data patterns.</p>
+<p>* Natural Language Processing (NLP): The ability of AI systems to understand, generate, and process human language.</p>
+<p>* Computer Vision: AI's ability to interpret and understand visual information from images and videos.</p>
+<p>AI has many applications across industries, including:</p>
+<p>* Healthcare: Medical diagnosis, treatment planning, and personalized medicine.</p>
+<p>* Finance: Risk analysis, portfolio management, and customer service.</p>
+<p>* Manufacturing: Quality control, predictive maintenance, and supply chain optimization.</p>
+<p>* Transportation: Autonomous vehicles, route optimization, and traffic management.</p>
+<p>* Education: Personalized learning, grading, and student assessment.</p>
+<p>The goal of AI is to create intelligent systems that can augment human capabilities, improve decision-making, and enhance productivity.</p>
+</div>

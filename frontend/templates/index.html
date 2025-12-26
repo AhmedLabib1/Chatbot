@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for chat messages and scrollbar */
+        .chat-container {
+            max-height: 600px; /* Increased from 400px to make chatbox larger */
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            max-width: 80%;
+        }
+        .user-message {
+            background-color: #dbeafe;
+            margin-left: auto;
+            text-align: right;
+        }
+        .bot-message {
+            background-color: #f1f5f9;
+            color: #1f2937; /* Default text color for light mode */
+        }
+        .chat-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .chat-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .chat-container::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        /* Dark mode overrides */
+        [data-theme="dark"] {
+            background-color: #1f2937; /* Dark background for entire page */
+            color: #ffffff; /* White text for entire page */
+        }
+        [data-theme="dark"] .user-message {
+            background-color: #1e40af;
+            color: #ffffff; /* White text for user messages */
+        }
+        [data-theme="dark"] .bot-message {
+            background-color: #374151;
+            color: #ffffff; /* White text for bot messages */
+        }
+        [data-theme="dark"] .chat-container::-webkit-scrollbar-track {
+            background: #374151;
+        }
+        [data-theme="dark"] .chat-container::-webkit-scrollbar-thumb {
+            background: #9ca3af;
+        }
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans transition-colors duration-300" data-theme="light">
+    <header class="bg-white shadow dark:bg-gray-800">
+        <div class="max-w-4xl mx-auto py-6 px-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 dark:text-white">Chatbot</h1>
+                
+            </div>
+            <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors" aria-label="Toggle dark mode">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" id="theme-icon">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> <!-- Moon icon -->
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main class="max-w-4xl mx-auto mt-6 px-4">
+        <section id="chat-output" class="chat-container bg-white rounded-lg shadow p-4 dark:bg-gray-800" aria-live="polite">
+            <div class="text-gray-500 dark:text-gray-400 text-center">Start typing to chat...</div>
+        </section>
+        <div class="mt-4 flex gap-4">
+            <form id="chat-form" class="flex-1 flex gap-4" role="form" aria-label="Chat input form">
+                <input 
+                    type="text" 
+                    id="user-input" 
+                    class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-500 dark:text-white" 
+                    placeholder="Type your message here..." 
+                    required 
+                    aria-label="Enter your message"
+                >
+                <button 
+                    type="submit" 
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600" 
+                    aria-label="Send message"
+                >
+                    Send
+                </button>
+            </form>
+            <button 
+                id="clear-chat" 
+                class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors dark:bg-red-500 dark:hover:bg-red-600" 
+                aria-label="Clear chat history"
+            >
+                Clear Chat
+            </button>
+        </div>
+    </main>
+    <script>
+        const chatOutput = document.getElementById('chat-output');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const clearChatButton = document.getElementById('clear-chat');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        // Initialize theme from localStorage
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            document.documentElement.classList.add('dark');
+            themeIcon.innerHTML = '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>'; // Sun icon
+        }
+
+        // Toggle dark mode
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.body.setAttribute('data-theme', 'light');
+                document.documentElement.classList.remove('dark');
+                themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'; // Moon icon
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                document.documentElement.classList.add('dark');
+                themeIcon.innerHTML = '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>'; // Sun icon
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Function to add a message to the chat output
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isUser ? 'user-message' : 'bot-message'} fade-in`;
+            messageDiv.innerHTML = isUser ? `<p>${content}</p>` : content;
+            chatOutput.appendChild(messageDiv);
+            chatOutput.scrollTop = chatOutput.scrollHeight; // Auto-scroll to bottom
+        }
+
+        // Handle form submission
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = userInput.value.trim();
+            if (!input) return;
+
+            // Add user message
+            addMessage(input, true);
+            userInput.value = ''; // Clear input
+            userInput.focus(); // Refocus input
+
+            // Show loading state
+            addMessage('<p>Processing...</p>');
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_input: input })
+                });
+                const data = await response.json();
+
+                // Remove loading message
+                chatOutput.lastChild.remove();
+
+                // Add bot response
+                addMessage(data.response);
+            } catch (error) {
+                // Remove loading message
+                chatOutput.lastChild.remove();
+                addMessage('<p>Error: Unable to connect to the server.</p>');
+            }
+        });
+
+        // Handle clear chat
+        clearChatButton.addEventListener('click', async () => {
+            try {
+                const response = await fetch('/clear-history', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                chatOutput.innerHTML = '<div class="text-gray-500 dark:text-gray-400 text-center">Start typing to chat...</div>';
+                userInput.focus();
+            } catch (error) {
+                addMessage('<p>Error: Unable to clear chat history.</p>');
+            }
+        });
+    </script>
+</body>
+</html>

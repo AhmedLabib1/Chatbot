@@ -1,0 +1,7 @@
+User:
+hello
+
+Bot:
+<div>
+<p>Hello! It looks like we're having a lovely conversation with ourselves. Would you like to talk about something specific or just enjoy the silence? I'm here to listen!</p>
+</div>

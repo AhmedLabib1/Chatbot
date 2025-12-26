@@ -1,0 +1,8 @@
+User:
+remove <div> and <p> and <ul>
+
+Bot:
+<div>
+<p>I will remove the HTML tags from my response.</p>
+<p>AI (Artificial Intelligence) refers to the development of computer systems that can perform tasks that typically require human intelligence, such as learning, reasoning, problem-solving, and perception. AI involves a range of technologies, including machine learning, deep learning, natural language processing, and computer vision.</p>
+</div>
